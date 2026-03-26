@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Tri Cuong Le</h1>
-<h3 align="center">An amateur ML engineer that often fall asleep</h3>
+<h3 align="center">an amateur Cybersecurity engineer that often fall asleep</h3>
 
 - 📫 How to reach me **cuonglephysics@gmail.com**
 
