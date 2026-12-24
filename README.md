@@ -1,5 +1,13 @@
 <p align="center">
-  <img src="./moon_banner.gif" width="100%" alt="The Moon"/>
+  <a href="https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm">
+    <img src="./moon_banner.gif" width="100%" alt="The Moon"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm">
+    <img src="https://img.shields.io/badge/Listen_to_the_Soundtrack-1DB954?style=flat-square&logo=spotify&logoColor=white"/>
+  </a>
 </p>
 
 <h1 align="center">Hi 👋, I'm Tri Cuong Le</h1>
