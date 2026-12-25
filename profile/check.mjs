@@ -1,0 +1,31 @@
+import { readdir, readFile, access } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const dir=resolve(root,'profile/cards');
+const files=(await readdir(dir)).filter(f=>f.endsWith('.svg')).sort();
+assert.equal(files.length,32,'Expected 16 cards in two modes');
+const readme=await readFile(resolve(root,'README.md'),'utf8');
+const config=JSON.parse(await readFile(resolve(root,'profile/config.json'),'utf8'));
+assert(readme.indexOf(config.banner.path)<readme.indexOf('profile/cards/header-'),'Banner must be first');
+for(const f of files){
+  const svg=await readFile(resolve(dir,f),'utf8');
+  assert(svg.includes('<svg ')&&svg.endsWith('</svg>\n'),'Incomplete SVG: '+f);
+  assert(!/<script\b|<foreignObject\b|\bon\w+=/i.test(svg),'Interactive SVG content: '+f);
+  assert(!/(?:href|src)\s*=\s*["']https?:/i.test(svg),'External SVG asset: '+f);
+  assert(svg.includes('data:font/woff;base64,')&&svg.includes('prefers-reduced-motion')&&svg.includes('@keyframes'),'Missing embedded font or motion support: '+f);
+  assert(readme.includes('./profile/cards/'+f),'Missing README reference: '+f);
+  const obj=sharp(Buffer.from(svg),{density:72});
+  const meta=await obj.metadata();
+  const expected=f.startsWith('project-')||f.startsWith('stats-')||f.startsWith('languages-')?630:f.startsWith('link-')?294:1280;
+  assert.equal(meta.width,expected,f+' width');
+  if(f.startsWith('header-'))assert.equal(meta.height,420,'Header height');
+  const png=await obj.resize({width:Math.min(expected,400)}).png().toBuffer();
+  assert(png.length>100,'Raster smoke test failed: '+f);
+}
+await access(resolve(root,config.banner.path));
+assert.equal((readme.match(/<picture>/g)||[]).length,16);
+for(const match of readme.matchAll(/<img\b[^>]*>/g))assert(/\balt="[^"]+"/.test(match[0]),'Missing image alt');
+console.log('PASS: 32 SVGs parse and rasterize; sizes, README, banner order, embedded font and motion rules checked.');

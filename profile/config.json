@@ -1,0 +1,61 @@
+{
+  "username": "nguquenthemmotmuahe",
+  "shortName": "CUONG",
+  "name": "Tri Cuong Le",
+  "role": "Digital Space Security student @ HUST",
+  "subtitle": "Binary exploitation / reverse engineering",
+  "location": "Hanoi, Vietnam",
+  "avatar": {
+    "source": "github",
+    "fallback": "profile/assets/avatar.jpg",
+    "crop": { "left": 0.13, "top": 0.08, "width": 0.74, "height": 0.74 }
+  },
+  "banner": {
+    "path": "moon_banner.gif",
+    "alt": "Cyberpunk: Edgerunners - The Moon ASCII animation",
+    "soundtrack": "https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm",
+    "label": "Listen to the soundtrack"
+  },
+  "about": [
+    { "message": "build: animated GitHub profile cards", "date": "2026-12-25" },
+    { "message": "learn: binary exploitation and reverse engineering", "date": "2026-12-22" },
+    { "message": "ship: MovieLens recommendation project", "date": "2026-11-30" },
+    { "message": "init: publish optimization coursework", "date": "2026-05-04" }
+  ],
+  "stack": [
+    {"name":"C","icon":"siC"}, {"name":"Python","icon":"siPython"},
+    {"name":"Bash","icon":"siGnubash"}, {"name":"x86-64","icon":"cpu"},
+    {"name":"IDA Pro","icon":"ida"}, {"name":"Ghidra","icon":"ghidra"},
+    {"name":"GDB","icon":"debug"}, {"name":"pwndbg","icon":"debug"},
+    {"name":"pwntools","icon":"terminal"}, {"name":"Linux","icon":"siLinux"},
+    {"name":"WSL","icon":"terminal"}, {"name":"Docker","icon":"siDocker"},
+    {"name":"Git","icon":"siGit"}, {"name":"VS Code","icon":"siVisualstudiocode"},
+    {"name":"GCC","icon":"siGnu"}, {"name":"Clang","icon":"code"}
+  ],
+  "projects": [
+    {"name":"Movie Recommendation", "repo":"IT3160E-Movie-Recommendation-System", "link":"https://github.com/nguquenthemmotmuahe/IT3160E-Movie-Recommendation-System", "description":"Collaborative filtering and matrix factorization evaluated on MovieLens.", "language":"Jupyter Notebook", "tags":["Python","ItemCF","Funk SVD"]},
+    {"name":"Counterfeit Drug Detection", "repo":"Counterfeit-Drug-Detection-Model", "link":"https://github.com/nguquenthemmotmuahe/Counterfeit-Drug-Detection-Model", "description":"Machine learning for near-infrared detection of counterfeit medicines.", "language":"Python", "tags":["NIRS","ML","ViSEF"]},
+    {"name":"Data Structures & Algorithms", "repo":"IT3312E-Data-Structures-and-Algorithms-2025.2", "link":"https://github.com/nguquenthemmotmuahe/IT3312E-Data-Structures-and-Algorithms-2025.2", "description":"Solutions, practical exercises and notes from my HUST DSA course.", "language":"Python", "tags":["Algorithms","Coursework"]},
+    {"name":"Optimization", "repo":"IT3052E-Optimization-2025.2", "link":"https://github.com/nguquenthemmotmuahe/IT3052E-Optimization-2025.2", "description":"Optimization coursework, experiments and problem-solving projects.", "language":"Python", "tags":["Optimization","Coursework"]}
+  ],
+  "links": [
+    {"name":"Instagram","icon":"siInstagram","url":null},
+    {"name":"GitHub","icon":"siGithub","url":"https://github.com/nguquenthemmotmuahe"},
+    {"name":"LinkedIn","icon":"siLinkedin","url":null},
+    {"name":"Email","icon":"mail","url":"mailto:cuonglephysics@gmail.com"}
+  ],
+  "theme": {
+    "light": {
+      "card":"#F9F5E7","border":"#CFC7A9","text":"#172026","secondary":"#565B52","accent":"#886200","signal":"#007C83","panel":"#F1EBD7",
+      "squares":["#E8E1CA","#E8D68A","#D0A82E","#A77D0A","#785400"],
+      "portrait":["#F9F5E7","#F0E7BB","#E5D087","#CBB354","#AA870E","#806002","#3A3000"],
+      "languages":["#785400","#007C83","#A22D54","#7753AF","#B15D13","#35599B","#777C72"]
+    },
+    "dark": {
+      "card":"#090D12","border":"#394047","text":"#F3F2E8","secondary":"#A1ADB1","accent":"#FCEE0A","signal":"#24D9E8","panel":"#101820",
+      "squares":["#192329","#4B430F","#847218","#C0A715","#FCEE0A"],
+      "portrait":["#090D12","#242A14","#525016","#82771B","#B1A118","#E0D015","#FCEE0A"],
+      "languages":["#FCEE0A","#24D9E8","#FD709A","#AF9BFF","#FFAF65","#74A9FF","#87949A"]
+    }
+  }
+}
