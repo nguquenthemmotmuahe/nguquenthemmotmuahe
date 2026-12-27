@@ -6,8 +6,10 @@
 @keyframes draw{0%{stroke-dashoffset:var(--len)}16%,84%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:var(--len)}}
 @keyframes sweep{0%,18%,100%{opacity:0}22%{opacity:.85}29%{opacity:0}}
 @keyframes reveal{0%,4%{opacity:0}13%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes cursorPulse{0%,8%,16%,100%{opacity:1}4%,12%{opacity:0.18}24%{opacity:1}}
 .pop,.flip,.drop,.reveal{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-delay:var(--d,0s);animation-timing-function:cubic-bezier(.22,.7,.35,1);animation-iteration-count:infinite;animation-fill-mode:backwards}
 .pop{animation-name:build}.flip{animation-name:flip}.drop{animation-name:drop}.reveal{animation-name:reveal}.branch{animation:draw 12s linear infinite;stroke-dasharray:var(--len);stroke-dashoffset:0}
 .sweep{opacity:0;animation:sweep 12s linear infinite;animation-delay:var(--d,0s)}
-@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
+.terminal-cursor{animation:cursorPulse 12s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep,.terminal-cursor{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
 ]]></style><rect x="1" y="1" width="1278" height="70" fill="#F9F5E7" stroke="#CFC7A9" stroke-width="2"/><rect x="1" y="1" width="108" height="3" fill="#886200" /><rect x="1197" y="68" width="82" height="3" fill="#007C83" /><path d="M1257 1H1279V23 M1 49V71H23" fill="none" stroke="#886200" stroke-width="2"/><rect x="24" y="26" width="14" height="14" fill="#886200" rx="1.6"/><rect x="43" y="26" width="14" height="14" fill="#007C83" rx="1.6"/><text x="70" y="43" font-family="JetBrainsMono, Consolas, Courier New, monospace" font-size="27" fill="#886200" text-anchor="start" font-weight="700">SELECTED PROJECTS</text><text x="1247" y="42" font-family="JetBrainsMono, Consolas, Courier New, monospace" font-size="18" fill="#565B52" text-anchor="end" letter-spacing="1.1">PUBLIC REPOSITORIES</text></svg>

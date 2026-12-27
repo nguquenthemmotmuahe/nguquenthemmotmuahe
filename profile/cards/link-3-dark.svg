@@ -6,8 +6,10 @@
 @keyframes draw{0%{stroke-dashoffset:var(--len)}16%,84%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:var(--len)}}
 @keyframes sweep{0%,18%,100%{opacity:0}22%{opacity:.85}29%{opacity:0}}
 @keyframes reveal{0%,4%{opacity:0}13%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes cursorPulse{0%,8%,16%,100%{opacity:1}4%,12%{opacity:0.18}24%{opacity:1}}
 .pop,.flip,.drop,.reveal{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-delay:var(--d,0s);animation-timing-function:cubic-bezier(.22,.7,.35,1);animation-iteration-count:infinite;animation-fill-mode:backwards}
 .pop{animation-name:build}.flip{animation-name:flip}.drop{animation-name:drop}.reveal{animation-name:reveal}.branch{animation:draw 12s linear infinite;stroke-dasharray:var(--len);stroke-dashoffset:0}
 .sweep{opacity:0;animation:sweep 12s linear infinite;animation-delay:var(--d,0s)}
-@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
+.terminal-cursor{animation:cursorPulse 12s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep,.terminal-cursor{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
 ]]></style><rect x="1" y="1" width="292" height="98" fill="#090D12" stroke="#394047" stroke-width="2"/><rect x="1" y="1" width="76.44" height="3" fill="#FCEE0A" /><rect x="211" y="96" width="82" height="3" fill="#24D9E8" /><path d="M271 1H293V23 M1 77V99H23" fill="none" stroke="#FCEE0A" stroke-width="2"/><rect x="15" y="17" width="65" height="65" fill="#101820" stroke="#394047"/><g class="flip" style="--d:0.180s"><g transform="translate(31 33) scale(1.375)"><path d="M3 3h18v18H3zM7 10v7M7 7v.1M11 17v-7m0 3c0-4 6-4 6 0v4" fill="none" stroke="#A1ADB1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></g></g><text x="93" y="45" font-family="JetBrainsMono, Consolas, Courier New, monospace" font-size="23" fill="#F3F2E8" text-anchor="start" font-weight="700">LinkedIn</text><text x="93" y="71" font-family="JetBrainsMono, Consolas, Courier New, monospace" font-size="18" fill="#A1ADB1" text-anchor="start" letter-spacing="1.1">NOT SET</text></svg>
