@@ -21,7 +21,7 @@ for(const f of files){
   const meta=await obj.metadata();
   const expected=f.startsWith('project-')||f.startsWith('stats-')||f.startsWith('languages-')?630:f.startsWith('link-')?294:1280;
   assert.equal(meta.width,expected,f+' width');
-  if(f.startsWith('header-'))assert.equal(meta.height,420,'Header height');
+  if(f.startsWith('header-'))assert.equal(meta.height,300,'Header height');
   const png=await obj.resize({width:Math.min(expected,400)}).png().toBuffer();
   assert(png.length>100,'Raster smoke test failed: '+f);
 }

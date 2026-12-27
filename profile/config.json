@@ -1,6 +1,6 @@
 {
   "username": "nguquenthemmotmuahe",
-  "shortName": "CUONG",
+  "ctfHandle": "0n1ykn0w60f",
   "name": "Tri Cuong Le",
   "role": "Digital Space Security student @ HUST",
   "subtitle": "Binary exploitation / reverse engineering",
@@ -11,7 +11,7 @@
     "crop": { "left": 0.13, "top": 0.08, "width": 0.74, "height": 0.74 }
   },
   "banner": {
-    "path": "moon_banner.gif",
+    "path": "moon_banner.webp",
     "alt": "Cyberpunk: Edgerunners - The Moon ASCII animation",
     "soundtrack": "https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm",
     "label": "Listen to the soundtrack"

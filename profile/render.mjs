@@ -20,7 +20,7 @@ const exists = async p => access(p).then(() => true, () => false);
 const dateShift = (date, days) => new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0,10);
 const dateLabel = date => date ? new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }) : '—';
 const mon = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { month:'short', timeZone:'UTC' });
-if (!/^[A-Z0-9]{1,8}$/.test(cfg.shortName)) throw new Error('shortName must be 1–8 uppercase A–Z or numeric characters.');
+if (!/^[A-Za-z0-9_.-]{1,20}$/.test(cfg.ctfHandle)) throw new Error('ctfHandle must be 1–20 letters, digits, underscores, dots or hyphens.');
 if (cfg.stack.length > 16 || cfg.projects.length !== 4 || cfg.links.length !== 4) throw new Error('Configure up to 16 stack tools, exactly 4 projects and exactly 4 links.');
 const safeUrl = value => {
   if (!value) return null;
@@ -109,10 +109,12 @@ const animation = `
 @keyframes draw{0%{stroke-dashoffset:var(--len)}16%,84%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:var(--len)}}
 @keyframes sweep{0%,18%,100%{opacity:0}22%{opacity:.85}29%{opacity:0}}
 @keyframes reveal{0%,4%{opacity:0}13%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes cursorPulse{0%,8%,16%,100%{opacity:1}4%,12%{opacity:0.18}24%{opacity:1}}
 .pop,.flip,.drop,.reveal{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-delay:var(--d,0s);animation-timing-function:cubic-bezier(.22,.7,.35,1);animation-iteration-count:infinite;animation-fill-mode:backwards}
 .pop{animation-name:build}.flip{animation-name:flip}.drop{animation-name:drop}.reveal{animation-name:reveal}.branch{animation:draw 12s linear infinite;stroke-dasharray:var(--len);stroke-dashoffset:0}
 .sweep{opacity:0;animation:sweep 12s linear infinite;animation-delay:var(--d,0s)}
-@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
+.terminal-cursor{animation:cursorPulse 12s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.pop,.flip,.drop,.reveal,.branch,.sweep,.terminal-cursor{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.sweep{opacity:0}}
 `;
 const fmtDelay = n => Math.min(2.2, Math.max(0,n)).toFixed(3)+'s';
 const group = (markup,delay=0,klass='pop') => '<g class="'+klass+'" style="--d:'+fmtDelay(delay)+'">'+markup+'</g>';
@@ -177,60 +179,28 @@ class Card {
   }
 }
 
-// 5x7 pixel alphabet (including digits for config changes).
-const pixelFont = {
- A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','10001','11110','10001','10001','11110'],
- C:['01111','10000','10000','10000','10000','10000','01111'],D:['11110','10001','10001','10001','10001','10001','11110'],
- E:['11111','10000','10000','11110','10000','10000','11111'],F:['11111','10000','10000','11110','10000','10000','10000'],
- G:['01111','10000','10000','10111','10001','10001','01111'],H:['10001','10001','10001','11111','10001','10001','10001'],
- I:['11111','00100','00100','00100','00100','00100','11111'],J:['00111','00010','00010','00010','10010','10010','01100'],
- K:['10001','10010','10100','11000','10100','10010','10001'],L:['10000','10000','10000','10000','10000','10000','11111'],
- M:['10001','11011','10101','10101','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],
- O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000'],
- Q:['01110','10001','10001','10001','10101','10010','01101'],R:['11110','10001','10001','11110','10100','10010','10001'],
- S:['01111','10000','10000','01110','00001','00001','11110'],T:['11111','00100','00100','00100','00100','00100','00100'],
- U:['10001','10001','10001','10001','10001','10001','01110'],V:['10001','10001','10001','10001','10001','01010','00100'],
- W:['10001','10001','10001','10101','10101','10101','01010'],X:['10001','10001','01010','00100','01010','10001','10001'],
- Y:['10001','10001','01010','00100','00100','00100','00100'],Z:['11111','00001','00010','00100','01000','10000','11111'],
- 0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100','01100','00100','00100','00100','00100','01110'],
- 2:['01110','10001','00001','00010','00100','01000','11111'],3:['11110','00001','00001','01110','00001','00001','11110'],
- 4:['00010','00110','01010','10010','11111','00010','00010'],5:['11111','10000','10000','11110','00001','00001','11110'],
- 6:['01110','10000','10000','11110','10001','10001','01110'],7:['11111','00001','00010','00100','01000','01000','01000'],
- 8:['01110','10001','10001','01110','10001','10001','01110'],9:['01110','10001','10001','01111','00001','00001','01110']
-};
-
 function header(t) {
-  const c = new Card(1280,420,t,cfg.name+' — '+cfg.role,cfg.subtitle+'; '+cfg.location);
-  c.add(c.label(34,30,'PROFILE / 01'),c.label(1245,30,'GITHUB://'+cfg.username,'end'));
-  c.add(rect(30,44,350,350,t.panel,'stroke="'+t.border+'"'),line(400,48,400,394,t.border,2));
+  const c = new Card(1280,300,t,cfg.ctfHandle+' — '+cfg.name,cfg.role+'; '+cfg.subtitle+'; '+cfg.location);
+  const x = 304;
+  c.add(rect(23,23,252,252,t.panel,'stroke="'+t.border+'"'),line(288,23,288,277,t.border,1.5));
   if(portrait) {
     for(let i=0;i<1600;i++){
-      const x=i%40,y=Math.floor(i/40),v=portrait[i];
-      c.add(sq(38+x*8.35,52+y*8.35,7.2,t.portrait[v],v===0?null:(x+y)*.018,1.3));
+      const col=i%40,row=Math.floor(i/40),v=portrait[i];
+      c.add(sq(28+col*6.05,28+row*6.05,5.35,t.portrait[v],null,.9));
     }
   } else {
-    for(let y=0;y<40;y++)for(let x=0;x<40;x++)c.add(sq(38+x*8.35,52+y*8.35,7.2,t.squares[0],null,1.3));
-    c.add(c.text(205,226,'AVATAR PENDING',19,{color:t.secondary,anchor:'middle'}));
+    for(let row=0;row<40;row++)for(let col=0;col<40;col++)c.add(sq(28+col*6.05,28+row*6.05,5.35,t.squares[0],null,.9));
+    c.add(c.text(149,155,'AVATAR PENDING',16,{color:t.secondary,anchor:'middle'}));
   }
-  const startX=429, startY=82, cols=cfg.shortName.length*6-1, pitch=Math.min(26,Math.floor(810/cols)), cell=pitch-4;
-  for(let row=0;row<7;row++)for(let col=0;col<cols;col++){
-    const letter=Math.floor(col/6), index=col%6;
-    const on=index<5 && pixelFont[cfg.shortName[letter]][row][index]==='1';
-    const x=startX+col*pitch,y=startY+row*pitch;
-    const density=seed('matrix:'+row+':'+col)<.78?0:1;
-    c.add(sq(x,y,cell,t.squares[density],null,1.6));
-    if(on){
-      c.add(sq(x,y,cell,t.accent,.12+col*.028+row*.016,1.6));
-      c.add('<g class="sweep" style="--d:'+fmtDelay(col*.022)+'">'+rect(x,y,cell,cell,t.signal,'rx="1.6"')+'</g>');
-    }
-  }
-  const nameBottom=startY+pitch*7;
-  c.add(c.text(startX,nameBottom+25,cfg.name,25,{weight:700}));
-  const lines=wrap(cfg.role,62).slice(0,2);
-  lines.forEach((s,i)=>c.add(c.text(startX,nameBottom+61+i*27,s,22)));
-  const subtitleY=nameBottom+61+(lines.length-1)*27+31;
-  c.add(c.text(startX,subtitleY,trim(cfg.subtitle,65),19,{color:t.signal}));
-  c.add(c.label(startX,391,'[ '+cfg.location+' ]'),sq(1215,375,13,t.signal,.8),sq(1233,375,13,t.accent,1));
+  c.add(c.text(x,55,'$ whoami',23,{color:t.signal}),c.label(1249,55,'CTF / HANDLE','end'));
+  const size=Math.min(62,Math.floor(860/(.61*cfg.ctfHandle.length)));
+  c.glyphs.add('_');
+  c.add(c.text(x,123,cfg.ctfHandle,size,{color:t.accent,weight:700}).replace('</text>',
+    '<tspan dx="7" class="terminal-cursor" fill="'+t.signal+'">_</tspan></text>'));
+  c.add(line(x,145,1247,145,t.border,1));
+  c.add(c.text(x,175,trim(cfg.name+' / '+cfg.role,64),23));
+  c.add(c.text(x,215,trim(cfg.subtitle,72),22,{color:t.signal}));
+  c.add(c.label(x,260,cfg.location),sq(1214,244,12,t.signal),sq(1234,244,12,t.accent));
   return c;
 }
 function about(t) {
@@ -394,7 +364,7 @@ function footer(t) {
 }
 
 const layouts=[
-  {id:'header',make:header,width:100,alt:cfg.name+' — '+cfg.role},
+  {id:'header',make:header,width:100,alt:cfg.ctfHandle+' — '+cfg.name+', '+cfg.role},
   {id:'about',make:about,width:100,alt:'About me in git log format: '+cfg.about.map(x=>x.message).join('; ')},
   {id:'stack',make:stack,width:100,alt:'Technical stack: '+cfg.stack.map(s=>s.name).join(', ')},
   {id:'stats',make:statCard,width:49,alt:'GitHub activity stats'+(sample?' — Sample data':'')},
@@ -428,7 +398,7 @@ const previewRows=(mode)=>readmeRows.map(row=>'<div class="row">'+row.map(entry=
   const image='<img src="profile/cards/'+entry.id+'-'+mode+'.svg" style="width:100%" alt="'+esc(entry.alt)+'">';
   return '<div style="flex:0 0 '+entry.width+'%">'+(entry.link?'<a href="'+esc(safeUrl(entry.link))+'">'+image+'</a>':image)+'</div>';
 }).join('')+'</div>').join('');
-const preview='<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUONG — GitHub profile preview</title><style>'+
+const preview='<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(cfg.ctfHandle)+' — GitHub profile preview</title><style>'+
   '*{box-sizing:border-box}body{margin:0;background:#22262c;color:#f3f4f6;font:15px system-ui,sans-serif}header{position:sticky;top:0;z-index:1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:#1b1f24;padding:12px;border-bottom:1px solid #42464d}button{font:inherit;padding:8px 13px;border:1px solid #687078;color:#f6f8fa;background:#30363d;cursor:pointer}button[aria-pressed=true]{background:#fcee0a;color:#090d12;border-color:#fcee0a}.sheet{width:min(100%,864px);margin:20px auto;padding:24px 16px;border:1px solid #8884}.light{background:#fff;color:#1f2328}.dark{background:#0d1117;color:#e6edf3}.row{display:flex;gap:1%;justify-content:center;margin:0 0 8px}.row img,.banner{display:block;max-width:100%;height:auto}.sheet h2{font:600 14px system-ui;margin:0 0 12px;text-align:center}.song{display:block;text-align:center;color:inherit;margin:9px 0 18px}.hidden{display:none}.info{font-size:12px;color:#c2c7ce}.preview-wrap{padding-bottom:25px}'+
   '</style></head><body><header><strong>Profile preview</strong><button data-mode="both" aria-pressed="true">Both</button><button data-mode="dark" aria-pressed="false">Dark</button><button data-mode="light" aria-pressed="false">Light</button><span class="info">832px README content width · 12s card loops</span></header><main class="preview-wrap">'+
   ['dark','light'].map(mode=>'<section class="sheet '+mode+'" data-sheet="'+mode+'"><h2>'+mode.toUpperCase()+' MODE</h2><a href="'+esc(cfg.banner.soundtrack||'#')+'"><img class="banner" src="'+esc(cfg.banner.path)+'" width="100%" alt="'+esc(cfg.banner.alt)+'"></a><a class="song" href="'+esc(cfg.banner.soundtrack||'#')+'">♫ '+esc(cfg.banner.label)+'</a>'+previewRows(mode)+'</section>').join('')+
